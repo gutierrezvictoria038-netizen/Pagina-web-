@@ -1,0 +1,317 @@
+"""
+SecureData — Servidor Flask
+Servidor para el sitio web interactivo de tutoriales de seguridad de datos.
+
+Módulos cubiertos:
+    3.1  Seguridad en la Gestión de Datos
+         3.1.1 Políticas de acceso y auditoría
+    3.2  Técnicas de Borrado y Destrucción de Datos
+         3.2.1 Borrado seguro y destrucción física
+         3.2.2 Remanencia de memoria y riesgos asociados
+    3.3  Técnicas de prevención de filtración de datos
+    3.4  Privacidad de Datos
+
+Instalación rápida:
+    pip install flask
+    python app.py
+"""
+
+import os
+import logging
+from pathlib import Path
+from flask import (
+    Flask,
+    jsonify,
+    request,
+    abort,
+    render_template,
+)
+from logs import init_log, registrar_visita
+
+
+# ─────────────────────────────────────────────
+#  Configuración base
+# ─────────────────────────────────────────────
+BASE_DIR = Path(__file__).parent
+
+app = Flask(__name__, static_folder=str(BASE_DIR))
+app.config["DEBUG"] = False
+app.config["SECRET_KEY"] = os.urandom(24)
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
+logger = logging.getLogger(__name__)
+
+
+# ─────────────────────────────────────────────
+#  Estructura de contenido de los módulos
+# ─────────────────────────────────────────────
+MODULES = {
+    "3.1": {
+        "id": "s31",
+        "title": "Seguridad en la Gestión de Datos",
+        "icon": "shield-lock",
+        "color": "#b5c9b7",
+        "description": (
+            "Abarca políticas, controles técnicos y procedimientos que garantizan "
+            "que solo personas autorizadas accedan, modifiquen o eliminen información sensible."
+        ),
+        "topics": ["CIA Triad", "Principio de mínimo privilegio", "Clasificación de datos"],
+
+        # ── IMÁGENES del módulo 3.1 ──────────────────────────────────────────────
+        "images": {
+            "img_ciclo_dato":  "https://miro.medium.com/1*rRR5k-VVHR7DmdRSvwj3yQ.png",
+            "3.1.1": {
+                "id": "s311",
+                "title": "Políticas de acceso y auditoría",
+                "icon": "person-lock",
+                "steps": [
+                    "Control de acceso (DAC, MAC, RBAC, ABAC)",
+                    "Auditoría con auditd en Linux",
+                    "Auditoría en Windows con PowerShell",
+                    "Buenas prácticas",
+                ],
+
+                # ── IMÁGENES del subtema 3.1.1 ──────────────────────────────────
+                "images": {
+                "title": "Borrado seguro y destrucción física",
+                "icon": "hdd",
+                "steps": [
+                    "Borrado en Linux (shred, wipe, srm)",
+                    "Borrado en Windows (SDelete, cipher)",
+                    "SSD y Flash (hdparm, nvme)",
+                    "Destrucción física (trituración, degaussing)",
+                    "Estándares reconocidos",
+                ],
+
+                # ── IMÁGENES del subtema 3.2.1 ──────────────────────────────────
+                "images": {
+                    "img_din66399": "https://dpsgestiondocumental.com/wp-content/uploads/2017/06/Norma-DIN-66399.png",
+                },
+            },
+
+            "3.2.2": {
+                "id": "s322",
+                "title": "Remanencia de memoria y riesgos asociados",
+                "icon": "memory",
+                "steps": [
+                    "Tipos de remanencia (magnética, flash, RAM, swap)",
+                    "Cold Boot Attack — metodología",
+                    "Mitigaciones y contramedidas",
+                ],
+
+                # ── IMÁGENES del subtema 3.2.2 ──────────────────────────────────
+                "images": {
+                    "img_cold_boot": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAt8y01zzYZUz7VVi9CbvFNy8wGeTJShllHQ&s",
+                },
+            },
+        },
+    },
+
+    "3.3": {
+        "id": "s33",
+        "title": "Técnicas de Prevención de Filtración de Datos",
+        "icon": "funnel",
+        "color": "#b9d4e8",
+        "description": (
+            "DLP (Data Loss Prevention) protege contra la exfiltración accidental "
+            "o maliciosa de información sensible a través de controles técnicos y organizativos."
+        ),
+        "topics": [
+            "Clasificación y etiquetado de datos",
+            "Cifrado en tránsito y reposo",
+            "Control de dispositivos",
+            "Monitoreo de red",
+        ],
+
+        # ── IMÁGENES del módulo 3.3 ──────────────────────────────────────────────
+        "images": {
+            "img_dlp_arch":      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAIq6FrEWZ-MVHiyAnvxMB7Gs7pjnZRs-eKg&s",  
+            "img_clasificacion": "https://static.vecteezy.com/system/resources/previews/014/764/091/non_2x/data-classification-is-the-process-of-organizing-data-into-categories-vector.jpg",   
+        },
+
+        "subtopics": {},
+    },
+
+    "3.4": {
+        "id": "s34",
+        "title": "Privacidad de Datos",
+        "icon": "eye-slash",
+        "color": "#ccc3e0",
+        "description": (
+            "Aborda el derecho de las personas a controlar su información personal (PII) "
+            "y el cumplimiento de marcos regulatorios como GDPR, LFPDPPP y CCPA."
+        ),
+        "topics": [
+            "Marco legal (GDPR, LFPDPPP, CCPA)",
+            "Anonimización y pseudonimización",
+            "Privacy by Design",
+            "Privacidad diferencial",
+        ],
+
+        # ── IMÁGENES del módulo 3.4 
+        "images": {
+            "img_anonimizacion":  "https://www.porto.legal/blog/wp-content/uploads/2021/02/proteccion-de-datos.jpg",
+            "img_privacy_design": "https://cybersecurity.bournemouth.ac.uk/wp-content/uploads/2017/06/sbd.jpg",   
+        },
+
+        "subtopics": {},
+    },
+}
+
+
+# ─────────────────────────────────────────────
+#  Rutas principales
+# ─────────────────────────────────────────────
+@app.route("/")
+def index():
+    registrar_visita() 
+    return render_template('index.html')
+# ─────────────────────────────────────────────
+#  API de contenido (JSON)
+# ─────────────────────────────────────────────
+@app.route("/api/modules")
+def api_modules():
+    """Devuelve la lista de todos los módulos disponibles."""
+    summary = []
+    for key, mod in MODULES.items():
+        summary.append(
+            {
+                "key": key,
+                "id": mod["id"],
+                "title": mod["title"],
+                "icon": mod["icon"],
+                "color": mod["color"],
+                "topics_count": len(mod["topics"]),
+                "subtopics_count": len(mod["subtopics"]),
+            }
+        )
+    return jsonify({"modules": summary, "total": len(summary)})
+
+
+@app.route("/api/modules/<module_key>")
+def api_module_detail(module_key: str):
+    """Devuelve los detalles de un módulo específico (ej. '3.1', '3.2')."""
+    module = MODULES.get(module_key)
+    if not module:
+        abort(404, f"Módulo '{module_key}' no encontrado.")
+    return jsonify(module)
+
+
+@app.route("/api/modules/<module_key>/subtopics/<subtopic_key>")
+def api_subtopic(module_key: str, subtopic_key: str):
+    """Devuelve los detalles de un subtema (ej. módulo='3.2', subtema='3.2.1')."""
+    module = MODULES.get(module_key)
+    if not module:
+        abort(404, f"Módulo '{module_key}' no encontrado.")
+    subtopic = module["subtopics"].get(subtopic_key)
+    if not subtopic:
+        abort(404, f"Subtema '{subtopic_key}' no encontrado en módulo '{module_key}'.")
+    return jsonify(subtopic)
+
+
+@app.route("/api/search")
+def api_search():
+    """
+    Búsqueda simple de texto en títulos y temas de los módulos.
+    Uso: GET /api/search?q=auditoría
+    """
+    query = request.args.get("q", "").strip().lower()
+    if not query:
+        return jsonify({"error": "Parámetro 'q' requerido.", "results": []})
+
+    results = []
+    for key, mod in MODULES.items():
+        matches_in_title = query in mod["title"].lower()
+        matches_in_topics = any(query in t.lower() for t in mod["topics"])
+        matches_in_desc = query in mod["description"].lower()
+
+        if matches_in_title or matches_in_topics or matches_in_desc:
+            results.append(
+                {
+                    "module_key": key,
+                    "title": mod["title"],
+                    "url": f"/#{mod['id']}",
+                    "match_type": (
+                        "título" if matches_in_title
+                        else "tema" if matches_in_topics
+                        else "descripción"
+                    ),
+                }
+            )
+
+        for sk, sub in mod["subtopics"].items():
+            if query in sub["title"].lower() or any(
+                query in s.lower() for s in sub.get("steps", [])
+            ):
+                results.append(
+                    {
+                        "module_key": sk,
+                        "title": sub["title"],
+                        "url": f"/#{sub['id']}",
+                        "match_type": "subtema",
+                    }
+                )
+
+    return jsonify({"query": query, "results": results, "count": len(results)})
+
+# Para ver el log
+@app.route("/admin/log")
+def admin_log():
+    return render_template("admin_log.html")
+#Administrador log
+@app.route("/api/log")
+def api_log():
+    import csv
+    from pathlib import Path
+    LOG_FILE = Path(__file__).parent / "visitas.csv"
+    if not LOG_FILE.exists():
+        return jsonify({"visitas": [], "total": 0, "ips_unicas": 0, "top_ips": []})
+    with open(LOG_FILE, "r", encoding="utf-8") as f:
+        reader = list(csv.DictReader(f))
+    ips = [r["ip"] for r in reader]
+    ip_counts = {}
+    for ip in ips:
+        ip_counts[ip] = ip_counts.get(ip, 0) + 1
+    return jsonify({
+        "total": len(reader),
+        "ips_unicas": len(set(ips)),
+        "top_ips": sorted(ip_counts.items(), key=lambda x: x[1], reverse=True)[:10],
+        "visitas": reader,
+    })
+
+# ─────────────────────────────────────────────
+#  Manejo de errores
+# ─────────────────────────────────────────────
+@app.errorhandler(404)
+def not_found(e):
+    return jsonify({"error": "No encontrado", "message": str(e)}), 404
+
+
+@app.errorhandler(500)
+def server_error(e):
+    logger.error("Error interno: %s", e)
+    return jsonify({"error": "Error interno del servidor", "message": str(e)}), 500
+
+# ─────────────────────────────────────────────
+#  Punto de entrada
+# ─────────────────────────────────────────────
+if __name__ == "__main__":
+    init_log()           
+    print("\n" + "=" * 52)
+    print(" CyberDelete — Servidor de Tutoriales")
+    print("=" * 52)
+    print(f"  URL local:    http://127.0.0.1:5000")
+    print(f"  Directorio:   {BASE_DIR}")
+    print("=" * 52 + "\n")
+    print(f"  URL admin logs: http://127.0.0.1:5000/admin/log")
+
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=app.config["DEBUG"],
+        use_reloader=True,
+    )

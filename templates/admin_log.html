@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CiberDelete — Log de Accesos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg:       #07070f;
+      --panel:    #0e0b1e;
+      --border:   #1e1040;
+      --purple:   #7c3aed;
+      --purple-lt:#6d28d9;
+      --accent:   #a855f7;
+      --ink:      #f0e8ff;
+      --ink-mid:  #c4b0e8;
+      --ink-dim:  #7c5cbf;
+      --green:    #34d399;
+      --red:      #f87171;
+      --yellow:   #fbbf24;
+      --font-head:'Bebas Neue', sans-serif;
+      --font-body:'Barlow', sans-serif;
+      --font-mono:'JetBrains Mono', monospace;
+      --radius:   12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 40px 32px 80px;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .header-left h1 {
+      font-family: var(--font-head);
+      font-size: 2.4rem;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .header-left h1 span { color: var(--accent); }
+    .header-left p {
+      font-size: .82rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      font-weight: 300;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--border);
+      color: var(--ink-mid);
+      text-decoration: none;
+      font-size: .82rem;
+      padding: 8px 18px;
+      border-radius: 20px;
+      transition: background .18s, color .18s;
+    }
+    .btn-back:hover { background: var(--purple); color: #fff; }
+
+    /* ── STAT CARDS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .stat-card .label {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--ink-dim);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .stat-card .value {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-card .sub {
+      font-size: .75rem;
+      color: var(--ink-dim);
+      margin-top: 4px;
+    }
+
+    /* ── TOP IPs ── */
+    .top-ips {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+    .section-label {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--purple);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .ip-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: .83rem;
+    }
+    .ip-addr {
+      font-family: var(--font-mono);
+      color: var(--ink-mid);
+      width: 160px;
+      flex-shrink: 0;
+      font-size: .78rem;
+    }
+    .ip-bar-wrap {
+      flex: 1;
+      background: var(--border);
+      border-radius: 4px;
+      height: 6px;
+      overflow: hidden;
+    }
+    .ip-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), var(--accent));
+      border-radius: 4px;
+      transition: width .6s ease;
+    }
+    .ip-count {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: .78rem;
+      width: 32px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .table-toolbar input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      padding: 7px 14px;
+      width: 220px;
+      outline: none;
+      transition: border-color .18s;
+    }
+    .table-toolbar input:focus { border-color: var(--purple); }
+    .table-toolbar input::placeholder { color: var(--ink-dim); }
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: .8rem;
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: background .18s;
+    }
+    .refresh-btn:hover { background: var(--accent); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .82rem;
+    }
+    thead tr {
+      background: #12092a;
+    }
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--ink-dim);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #13102a; }
+    tbody td {
+      padding: 11px 16px;
+      color: var(--ink-mid);
+      vertical-align: middle;
+    }
+    .td-ip {
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      color: var(--accent);
+    }
+    .td-date { color: var(--ink-dim); font-size: .78rem; }
+    .td-time {
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      color: var(--ink-dim);
+    }
+    .td-page {
+      font-family: var(--font-mono);
+      font-size: .76rem;
+      color: var(--green);
+    }
+    .td-nav {
+      font-size: .72rem;
+      color: var(--ink-dim);
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .badge-method {
+      display: inline-block;
+      background: #1e1040;
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: .68rem;
+    }
+
+    /* ── EMPTY / ERROR ── */
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--ink-dim);
+    }
+    .empty .bi { font-size: 2.5rem; opacity: .3; display: block; margin-bottom: 12px; }
+    .empty p { font-size: .88rem; }
+
+    /* ── LIVE DOT ── */
+    .live-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .3; }
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: .75rem;
+      color: var(--ink-dim);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <h1>Ciber<span>Delate</span> — Log de Accesos</h1>
+      <p><span class="live-dot"></span>Actualizando en tiempo real · <span id="last-update">—</span></p>
+    </div>
+    <a href="/" class="btn-back"><i class="bi bi-arrow-left"></i> Volver al sitio</a>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats" id="stats">
+    <div class="stat-card">
+      <div class="label"><i class="bi bi-eye me-1"></i>Total visitas</div>
+      <div class="value" id="stat-total">—</div>
+      <div class="sub">desde el inicio</div>
+    </div>
+    <div class="stat-card">
+      <div class="label"><i class="bi bi-people me-1"></i>IPs únicas</div>
+      <div class="value" id="stat-ips">—</div>
+      <div class="sub">visitantes distintos</div>
+    </div>
+    <div class="stat-card">
+      <div class="label"><i class="bi bi-clock me-1"></i>Última visita</div>
+      <div class="value" style="font-size:1.2rem;padding-top:6px;" id="stat-last">—</div>
+      <div class="sub" id="stat-last-ip">—</div>
+    </div>
+  </div>
+
+  <!-- TOP IPs -->
+  <div class="top-ips">
+    <div class="section-label"><i class="bi bi-bar-chart me-1"></i>Top IPs por visitas</div>
+    <div id="top-ips-list"><p style="color:var(--ink-dim);font-size:.82rem;">Cargando...</p></div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <div class="section-label" style="margin:0;"><i class="bi bi-table me-1"></i>Registro completo</div>
+      <input type="text" id="search-input" placeholder="Filtrar por IP o página..." oninput="filtrarTabla()">
+      <button class="refresh-btn" onclick="cargarLog()"><i class="bi bi-arrow-clockwise"></i> Actualizar</button>
+    </div>
+    <div id="table-container">
+      <div class="empty"><i class="bi bi-hourglass-split"></i><p>Cargando datos...</p></div>
+    </div>
+  </div>
+
+  <p class="footer-note">CiberDelate · Log guardado en <code>visitas.csv</code></p>
+
+<script>
+  let todosLosRegistros = [];
+
+  async function cargarLog() {
+    try {
+      const res  = await fetch("/api/log");
+      const data = await res.json();
+
+      // Stats
+      document.getElementById("stat-total").textContent = data.total;
+      document.getElementById("stat-ips").textContent   = data.ips_unicas;
+      document.getElementById("last-update").textContent =
+        new Date().toLocaleTimeString("es-MX");
+
+      if (data.visitas.length > 0) {
+        const ultima = data.visitas[data.visitas.length - 1];
+        document.getElementById("stat-last").textContent    = ultima.hora;
+        document.getElementById("stat-last-ip").textContent = ultima.ip;
+      }
+
+      // Top IPs
+      const maxCount = data.top_ips[0]?.[1] ?? 1;
+      const topHtml  = data.top_ips.map(([ip, count]) => `
+        <div class="ip-bar-row">
+          <span class="ip-addr">${ip}</span>
+          <div class="ip-bar-wrap">
+            <div class="ip-bar-fill" style="width:${(count/maxCount*100).toFixed(1)}%"></div>
+          </div>
+          <span class="ip-count">${count}</span>
+        </div>`).join("");
+      document.getElementById("top-ips-list").innerHTML =
+        topHtml || '<p style="color:var(--ink-dim);font-size:.82rem;">Sin datos aún.</p>';
+
+      // Tabla
+      todosLosRegistros = data.visitas.reverse(); // más reciente primero
+      filtrarTabla();
+
+    } catch (e) {
+      document.getElementById("table-container").innerHTML =
+        `<div class="empty"><i class="bi bi-exclamation-triangle"></i>
+         <p>No se pudo conectar con <code>/api/log</code>.<br>
+         Asegúrate de tener la ruta en tu app.py.</p></div>`;
+    }
+  }
+
+  function filtrarTabla() {
+    const q    = document.getElementById("search-input").value.toLowerCase();
+    const rows = q
+      ? todosLosRegistros.filter(r =>
+          r.ip.includes(q) || r.pagina.toLowerCase().includes(q))
+      : todosLosRegistros;
+
+    if (rows.length === 0) {
+      document.getElementById("table-container").innerHTML =
+        `<div class="empty"><i class="bi bi-search"></i><p>Sin resultados para "${q}"</p></div>`;
+      return;
+    }
+
+    const filas = rows.map(r => `
+      <tr>
+        <td class="td-date">${r.fecha}</td>
+        <td class="td-time">${r.hora}</td>
+        <td class="td-ip">${r.ip}</td>
+        <td class="td-page">${r.pagina}</td>
+        <td><span class="badge-method">${r.metodo}</span></td>
+        <td class="td-nav" title="${r.navegador}">${r.navegador}</td>
+      </tr>`).join("");
+
+    document.getElementById("table-container").innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>IP</th>
+            <th>Página</th>
+            <th>Método</th>
+            <th>Navegador</th>
+          </tr>
+        </thead>
+        <tbody>${filas}</tbody>
+      </table>`;
+  }
+
+  // Carga inicial y auto-refresh cada 30 segundos
+  cargarLog();
+  setInterval(cargarLog, 30000);
+</script>
+</body>
+</html>

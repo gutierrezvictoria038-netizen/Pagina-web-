@@ -1,0 +1,88 @@
+fecha,hora,ip,pagina,metodo,navegador
+2026-04-25,17:27:01,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-04-25,17:37:14,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-04-25,17:42:36,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-04-25,17:42:57,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-04-25,17:46:54,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-07,18:05:48,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-07,18:13:27,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-07,18:20:52,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-07,18:22:20,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-07,18:30:32,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-07,18:36:55,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-09,20:15:10,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-09,20:34:01,2806:2f0:74a1:e909:b081:6015:4eeb:46e5,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-09,20:39:36,2a06:98c0:360c:bcec:d5e0:3e42:1478:726e,/,GET,python-httpx/0.28.1
+2026-05-09,20:39:47,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-09,20:40:24,2600:1900:0:4004::1700,/,GET,Python/3.11 aiohttp/3.13.5
+2026-05-09,20:42:56,216.73.216.224,/,GET,"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)"
+2026-05-09,20:44:55,34.29.16.191,/,GET,"Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.67 Safari/537.36"
+2026-05-09,20:45:46,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-09,20:45:58,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-09,20:46:07,93.158.91.245,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Viewer/9"
+2026-05-09,20:52:58,187.189.101.59,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-09,20:58:37,54.160.228.218,/,GET,Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:77.0) Gecko/20100101 Firefox/77.0
+2026-05-09,20:58:59,205.169.39.8,/,GET,"Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Safari/537.36"
+2026-05-09,20:59:12,34.123.170.104,/,GET,"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+2026-05-09,20:59:17,205.169.39.51,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.5938.132 Safari/537.36"
+2026-05-09,21:04:49,34.72.176.129,/,GET,"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36"
+2026-05-09,21:05:49,54.234.156.71,/,GET,"Mozilla/5.0 (Windows NT 6.2) AppleWebKit/536.6 (KHTML, like Gecko) Chrome/20.0.1090.0 Safari/536.6"
+2026-05-09,21:05:49,54.234.156.71,/,GET,Mozilla/5.0 (X11; Linux i686 on x86_64; rv:2.0.1) Gecko/20100101 Firefox/4.0.1 Fennec/2.0.1
+2026-05-09,21:05:49,54.234.156.71,/,GET,"Mozilla/5.0 (Linux; Android 11; GM1910) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.4951.41 Mobile Safari/537.36"
+2026-05-09,21:05:50,54.234.156.71,/,GET,BlackBerry7100i/4.1.0 Profile/MIDP-2.0 Configuration/CLDC-1.1 VendorID/103
+2026-05-09,21:13:11,2600:3c06::f03c:95ff:feea:809f,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36"
+2026-05-09,21:16:04,2600:3c06::f03c:95ff:feea:809f,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36"
+2026-05-09,21:16:05,2600:3c06::f03c:95ff:feea:809f,/,GET,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+2026-05-09,21:18:43,104.252.191.34,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36"
+2026-05-09,21:18:57,104.252.191.34,/,GET,"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36"
+2026-05-09,21:22:49,103.4.251.33,/,GET,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36"
+2026-05-09,21:22:53,107.172.195.86,/,GET,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36"
+2026-05-09,21:23:01,103.4.251.33,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36"
+2026-05-09,21:26:47,54.202.212.33,/,GET,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/109.0
+2026-05-09,21:41:24,143.244.47.83,/,HEAD,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+2026-05-09,21:45:25,2806:2f0:74a1:e909:b081:6015:4eeb:46e5,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-09,21:45:28,2806:2f0:74a1:e909:b081:6015:4eeb:46e5,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-09,21:45:43,178.156.226.52,/,HEAD,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
+2026-05-09,21:45:52,178.156.226.52,/,GET,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
+2026-05-09,21:47:51,178.156.226.52,/,GET,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0.1 Safari/605.1.15"
+2026-05-09,21:56:19,44.251.220.53,/,GET,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36"
+2026-05-09,21:56:19,44.251.220.53,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.4 Mobile/15E1"
+2026-05-09,21:58:54,157.143.84.87,/,GET,"Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Sa"
+2026-05-09,22:20:11,104.164.173.172,/,GET,"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36"
+2026-05-09,22:20:21,103.196.9.100,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36"
+2026-05-09,22:20:21,104.164.173.172,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36"
+2026-05-09,22:24:06,185.220.101.20,/,GET,"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Sa"
+2026-05-09,22:27:34,34.220.159.156,/,GET,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.7778.96 Safari/537.3"
+2026-05-09,22:27:43,34.220.159.156,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 14_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0.3 Mobile/15"
+2026-05-09,22:34:28,155.94.203.116,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36"
+2026-05-10,11:04:31,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-10,11:12:59,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-10,11:17:10,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-10,11:18:22,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-10,11:23:29,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-10,11:44:01,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-10,11:52:53,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-10,11:54:33,2806:2f0:74a1:e909:8d7d:c4ef:4c2a:a4d9,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-10,12:18:14,103.115.186.159,/,GET,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+2026-05-10,12:20:05,198.145.52.233,/,GET,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+2026-05-10,12:20:11,142.147.210.232,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36"
+2026-05-10,12:24:59,195.164.49.144,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E1"
+2026-05-10,13:04:06,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-10,13:04:11,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-10,13:28:31,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-10,13:35:17,2806:2f0:74a1:e909:184d:ddee:15a2:89a1,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-11,18:51:54,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-11,18:52:55,2806:2f0:74a1:e909:dc84:3c44:9b71:5638,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-11,19:11:13,2806:2f0:74a1:e909:f9f4:8093:5e39:a23e,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-13,17:59:41,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-13,18:04:36,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-13,18:16:02,2806:2f0:74a1:e909:8030:3711:1a11:4162,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-13,18:52:01,2806:2f0:74a1:e909:d05f:5865:f6af:a5f6,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-13,18:55:59,2806:2f0:74a1:e909:8030:3711:1a11:4162,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-13,19:23:07,2806:2f0:74a1:e909:8030:3711:1a11:4162,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-13,19:25:38,2806:2f0:74a1:e909:8030:3711:1a11:4162,/,GET,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+2026-05-13,19:26:20,2806:2f0:74a1:e909:d05f:5865:f6af:a5f6,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-13,19:48:18,2806:2f0:74a1:e909:d05f:5865:f6af:a5f6,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-13,19:48:37,2806:2f0:74a1:e909:d05f:5865:f6af:a5f6,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-13,19:48:46,2806:2f0:74a1:e909:d05f:5865:f6af:a5f6,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-13,19:49:01,2806:2f0:74a1:e909:d05f:5865:f6af:a5f6,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
