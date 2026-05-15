@@ -86,3 +86,5 @@ fecha,hora,ip,pagina,metodo,navegador
 2026-05-13,19:48:37,2806:2f0:74a1:e909:d05f:5865:f6af:a5f6,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
 2026-05-13,19:48:46,2806:2f0:74a1:e909:d05f:5865:f6af:a5f6,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
 2026-05-13,19:49:01,2806:2f0:74a1:e909:d05f:5865:f6af:a5f6,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
+2026-05-14,21:25:54,127.0.0.1,/,GET,Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+2026-05-14,21:32:23,2806:2f0:74a1:e909:5592:640e:8d44:1392,/,GET,"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/419.4.905781065 Mo"
